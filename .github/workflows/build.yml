@@ -33,7 +33,7 @@ jobs:
         run: npm install -g pake-cli
 
       - name: Package NJUPT portal
-        run: pake https://i.njupt.edu.cn/ --name NJUPT --width 1280 --height 860 --hide-title-bar --navigation-buttons --force-internal-navigation --safe-domain njupt.edu.cn --icon ./app-icon.png --inject ./inject.js
+run: pake https://i.njupt.edu.cn/ --name NJUPT --width 1280 --height 860 --hide-title-bar --navigation-buttons --new-window --safe-domain njupt.edu.cn --icon ./app-icon.png
 
       - name: Upload app
         uses: actions/upload-artifact@v4
