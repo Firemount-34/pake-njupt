@@ -21,7 +21,7 @@ jobs:
         run: npm install -g pake-cli
 
       - name: Package NJUPT portal
-        run: pake https://i.njupt.edu.cn/ --name NJUPT --width 1280 --height 860 --hide-title-bar
+        run: pake https://i.njupt.edu.cn/ --name NJUPT --width 1280 --height 860 --hide-title-bar --new-window --safe-domain njupt.edu.cn
 
       - name: List build output
         run: ls -la
