@@ -9,6 +9,8 @@ jobs:
   build-macos:
     runs-on: macos-latest
     steps:
+      - uses: actions/checkout@v4
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -17,14 +19,21 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
+      - name: Prepare NJUPT emblem icon
+        run: |
+          if [ -f icon.png ]; then
+            cp icon.png app-icon.png
+          else
+            curl -sL -A "Mozilla/5.0" -o logos.png "https://www.njupt.edu.cn/_upload/tpl/0d/78/3448/template3448/./image/logos.png"
+            sips -c 81 81 logos.png --cropOffset 0 0 --out emblem.png
+            sips -z 512 512 emblem.png --out app-icon.png
+          fi
+
       - name: Install Pake CLI
         run: npm install -g pake-cli
 
       - name: Package NJUPT portal
-        run: pake https://i.njupt.edu.cn/ --name NJUPT --width 1280 --height 860 --hide-title-bar --new-window --safe-domain njupt.edu.cn
-
-      - name: List build output
-        run: ls -la
+        run: pake https://i.njupt.edu.cn/ --name NJUPT --width 1280 --height 860 --hide-title-bar --navigation-buttons --force-internal-navigation --safe-domain njupt.edu.cn --icon ./app-icon.png
 
       - name: Upload app
         uses: actions/upload-artifact@v4
