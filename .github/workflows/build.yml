@@ -1,0 +1,36 @@
+name: Build NJUPT with Pake
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Pake CLI
+        run: npm install -g pake-cli
+
+      - name: Package NJUPT portal
+        run: pake https://i.njupt.edu.cn/ --name NJUPT --width 1280 --height 860 --hide-title-bar
+
+      - name: List build output
+        run: ls -la
+
+      - name: Upload app
+        uses: actions/upload-artifact@v4
+        with:
+          name: NJUPT-macOS
+          path: |
+            *.dmg
+            *.app
+          if-no-files-found: error
